@@ -31,6 +31,7 @@ pass `"current"` together with `room` for the question on the screen now.
 | Turn the round into a vote, in one call | `publish_survey { room, title, vote_from_categories: { max: <picks> }, name }` |
 | Hide an answer from the screen | `hide_answer { survey: "current", room, id: "e_0004" }` (`hidden: false` shows it again) |
 | Put a vote in order by votes on the screen | `sort_results { survey: "current", room, by: "votes" }` (`by: "question"` puts it back) |
+| Keep a vote's results off the screen until it closes | add `reveal: "on_close"` to `publish_survey`; the screen lists who it is still waiting for |
 | Reopen a closed round | `reopen_survey { survey }` |
 | Fill the round with simulated phones | `rehearse { room, respondents: 50 }` (then pass `include: "test"` to get_results, get_responses, vote_from_categories and get_report) |
 | Remove rehearsal data | `purge_test { room }` |
@@ -55,7 +56,7 @@ service splits them into separate answers by itself; nothing to do.
 ## Use cases
 
 Survey the Room keeps written steps for whole sessions, such as picking lunch as a group and taking
-each person's order. When the presenter asks for a session like that, or names a use case, call
+each person's order, or a Scrum team's planning poker, retrospective and backlog pruning. When the presenter asks for a session like that, or names a use case, call
 `list_use_cases`, choose the one that fits, read it with `get_use_case { name }`, and follow its
 steps: one step per request from the presenter. Read it once and keep it for the session. If none
 fits, say so in one line and run the session with the tools above. New use cases appear in that
@@ -172,6 +173,11 @@ The presenter talks; you pick the tool.
 - **"Close the vote and show the top three"**: `close_survey`, then `get_results`. Name the top
   three with their votes. If two or more are level on third place, say it is a tie and name all
   of them. The screen marks them itself.
+- **"Hide the results until I close it", "planning poker", "don't show the votes yet"**: publish with
+  `reveal: "on_close"`. The screen shows the question, how many have answered and the names it is
+  still waiting for, and no tallies. Do not read results out while it is open. `close_survey` shows them.
+- **A sorter, "let them drag these into order"**: `question: { type: "sorter", options: [...] }` (2 to
+  10 options). Each phone gets the whole list with a bar to drag on each row.
 - **"Sort the results", "put them in order by votes"**: `sort_results` with `by: "votes"`. The
   screen lists a vote in the order of the question, open or closed, with the leader's bar in
   another colour; it changes to most votes first only when asked. `by: "question"` puts it back.
