@@ -183,7 +183,7 @@ The presenter talks; you pick the tool.
   another colour; it changes to most votes first only when asked. `by: "question"` puts it back.
   Closing a vote does not sort it.
 - **"Create a vote from those, three votes each, then show the winner"** (one request): publish
-  the vote as above, then `close_survey` with `when_quiet: 6`, which waits for the room to finish
+  the vote as above, then `close_survey` with `when_quiet: 20`, which waits for the room to finish
   voting and closes it, then `get_results` and name the winner.
 - **"Take the number one … and create a survey asking …"**: read the closed vote with
   `get_results` and take the option with the most votes (the second if asked for the second,
