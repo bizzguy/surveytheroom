@@ -19,6 +19,7 @@ pass `"current"` together with `room` for the question on the screen now.
 | Create a room | `create_room { room }` |
 | Only if the presenter asks for tables: a room with tables | `create_room { room, tables: <number> }` (set once, when the room is made) |
 | Only in a room with tables: counts for each table | `get_results { survey: "current", room, by: "table" }` |
+| Only in a room with tables: a question worded per table | `publish_survey { room, title, fields, per_table: [{ tables: [1], title }, ...] }` |
 | Only in a room with tables: the screen by table, or the whole room again | `set_screen_view { room, by: "table" }`, or `by: "all"` |
 | Ask an open question | `publish_survey { room, title, text: { entries: 3 }, name }` (`long: true` for a longer answer) |
 | Run a vote | `publish_survey { room, title, choice: { options: [...], max: <picks> }, name }` (`max: 1` for one pick) |
@@ -170,6 +171,16 @@ The presenter talks; you pick the tool.
   "How did each table vote", "compare the tables" is `get_results` with `by: "table"`; name each
   table's leader in one line per table. "Show it by table"
   is `set_screen_view` with `by: "table"`; "back to the whole room" is `by: "all"`.
+- **"Send one to each table", "tables 1 to 4 get this, 5 to 8 get that"** (a room with tables only):
+  one `publish_survey` with `per_table`, one item per table or group:
+  `per_table: [{ tables: [1], title: "Passwords are gone" }, { tables: [2], title: "..." }]`. The
+  questions in `fields` are the same for every table; each item's `title` (and optional `about`
+  lines) is what that table reads above them. For a group, `tables: [1,2,3,4]`. Put the thing the
+  table works on in the item's `title` and the task in the field labels ("What changes if this
+  comes true?"). A table left out gets nothing, so name every table unless told otherwise. The
+  screen then shows one table at a time; tell the presenter in one line: click a table, or use the
+  down arrow for the next one. Never use `per_table` unless the presenter says which tables get
+  what; a question for everyone is published as usual.
 - **"Call it Predictions"**: pass `name: "Predictions"`. The screen shows "Survey 1: Predictions".
   The question itself goes in `title`, exactly as the presenter worded it.
 - **An open question with no number given**: `entries: 3`, so people can send more than one.
