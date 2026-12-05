@@ -17,6 +17,9 @@ pass `"current"` together with `room` for the question on the screen now.
 |---|---|
 | Check the service | `get_status` |
 | Create a room | `create_room { room }` |
+| Only if the presenter asks for tables: a room with tables | `create_room { room, tables: <number> }` (set once, when the room is made) |
+| Only in a room with tables: counts for each table | `get_results { survey: "current", room, by: "table" }` |
+| Only in a room with tables: the screen by table, or the whole room again | `set_screen_view { room, by: "table" }`, or `by: "all"` |
 | Ask an open question | `publish_survey { room, title, text: { entries: 3 }, name }` (`long: true` for a longer answer) |
 | Run a vote | `publish_survey { room, title, choice: { options: [...], max: <picks> }, name }` (`max: 1` for one pick) |
 | Ask any other kind of question | `publish_survey { room, title, question: { type: ... }, name }` (see "Question types") |
@@ -159,6 +162,14 @@ The presenter talks; you pick the tool.
   session; otherwise choose a short lowercase name. `create_room` is safe to repeat, and a room
   that was ended opens again for a new session. Answer with the `screen` link on a line of its
   own and nothing else from the output. Never show the admin link.
+- **Tables, only when the presenter brings them up.** Rooms have no tables unless asked: never pass
+  `tables`, never mention tables and never suggest them otherwise. "A room with 8 tables" or "people
+  sit at tables" is `create_room` with `tables: 8`; each phone is then asked for its table
+  (required) and its first name (optional), so no check-in survey is needed. The number is fixed when the room is made: if the room already
+  exists without tables (or with another number), say so in one line and offer a new room name.
+  "How did each table vote", "compare the tables" is `get_results` with `by: "table"`; name each
+  table's leader in one line per table. "Show it by table"
+  is `set_screen_view` with `by: "table"`; "back to the whole room" is `by: "all"`.
 - **"Call it Predictions"**: pass `name: "Predictions"`. The screen shows "Survey 1: Predictions".
   The question itself goes in `title`, exactly as the presenter worded it.
 - **An open question with no number given**: `entries: 3`, so people can send more than one.
