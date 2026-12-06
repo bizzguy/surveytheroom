@@ -171,16 +171,27 @@ The presenter talks; you pick the tool.
   "How did each table vote", "compare the tables" is `get_results` with `by: "table"`; name each
   table's leader in one line per table. "Show it by table"
   is `set_screen_view` with `by: "table"`; "back to the whole room" is `by: "all"`.
-- **"Send one to each table", "tables 1 to 4 get this, 5 to 8 get that"** (a room with tables only):
+- **"Send one to each table", "a unique question for each table", "table 1 gets the top one, table 2
+  the next", "tables 1 to 4 get this, 5 to 8 get that"** (a room with tables only):
   one `publish_survey` with `per_table`, one item per table or group:
   `per_table: [{ tables: [1], title: "Passwords are gone" }, { tables: [2], title: "..." }]`. The
   questions in `fields` are the same for every table; each item's `title` (and optional `about`
   lines) is what that table reads above them. For a group, `tables: [1,2,3,4]`. Put the thing the
   table works on in the item's `title` and the task in the field labels ("What changes if this
-  comes true?"). A table left out gets nothing, so name every table unless told otherwise. The
+  comes true?"). With one question only, an item's `title` takes the place of the question on that
+  table's phones and on the screen, so write the whole question there ("A cyberattack in 2027. What
+  would be the effect?"), or keep the question as the survey's `title` and put the topic in the
+  item's `about`. A table left out gets nothing, so name every table unless told otherwise. The
   screen then shows one table at a time; tell the presenter in one line: click a table, or use the
   down arrow for the next one. Never use `per_table` unless the presenter says which tables get
   what; a question for everyone is published as usual.
+- **Never ask people which table they are at.** In a room with tables every phone gave its table when
+  it joined, and the service keeps it with the name. A survey that asks for the table is refused
+  (`table_known`). Never build one survey that asks the table and branches with `show_if`: that is
+  what `per_table` is for.
+- **Never publish a trial survey to see what is accepted.** A published survey reaches every phone.
+  To find out, send the real request with `check: true`: it is validated in full, nothing is
+  published, and the reply says what would go out or what is wrong.
 - **"Call it Predictions"**: pass `name: "Predictions"`. The screen shows "Survey 1: Predictions".
   The question itself goes in `title`, exactly as the presenter worded it.
 - **An open question with no number given**: `entries: 3`, so people can send more than one.
